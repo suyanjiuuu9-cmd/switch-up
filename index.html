@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwitchUp ✨ | Switch Your Look Instantly</title>
+    <style>
+        /* Pastel Pink & Girly Beauty Tech Aesthetic */
+        :root {
+            --bg-color: #fff0f5;
+            --text-color: #4a3b42;
+            --card-bg: #ffffff;
+            --accent-pink: #ffb6c1;
+            --button-pink: #ff69b4;
+            --nav-bg: rgba(255, 255, 255, 0.8);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #2c2528;
+            --text-color: #f5f0f2;
+            --card-bg: #3a3135;
+            --accent-pink: #ff8da1;
+            --button-pink: #ff4797;
+            --nav-bg: rgba(44, 37, 40, 0.9);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            transition: all 0.3s ease;
+            scroll-behavior: smooth; /* Smooth scrolling when clicking links */
+        }
+
+        header {
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--button-pink);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            margin: 0 15px;
+            font-weight: 600;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 160px 20px 100px;
+            background: linear-gradient(180deg, var(--accent-pink) 0%, var(--bg-color) 100%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .cta-btn {
+            background-color: var(--button-pink);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            transition: all 0.2s;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);
+        }
+
+        /* Common section styles */
+        .section-padding {
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .section-padding h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* Shop Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 2px solid var(--accent-pink);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2);
+        }
+
+        .product-badge {
+            background: linear-gradient(135deg, var(--accent-pink) 0%, var(--bg-color) 100%);
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .product-card h3 {
+            font-size: 1.4rem;
+            margin: 10px 0 5px;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--button-pink);
+            margin-bottom: 20px;
+        }
+
+        /* About Section Layout */
+        #about {
+            background-color: var(--card-bg);
+            border-radius: 30px;
+            margin: 40px 5%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            border: 1px solid rgba(255, 182, 193, 0.3);
+        }
+
+        .about-box {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* FAQ Accordion Grid */
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .faq-item {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--button-pink);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+
+        .faq-item h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.2rem;
+            color: var(--button-pink);
+        }
+
+        .faq-item p {
+            margin: 0;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--button-pink);
+            color: var(--text-color);
+            padding: 6px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-left: 15px;
+            transition: all 0.2s;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--button-pink);
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255, 182, 193, 0.2);
+        }
+
+        /* Toast Notification Styling */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #ff69b4;
+            color: #fff;
+            text-align: center;
+            border-radius: 50px;
+            padding: 16px;
+            position: fixed;
+            z-index: 2000;
+            right: 30px;
+            top: 90px;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {top: 60px; opacity: 0;}
+            to {top: 90px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {top: 90px; opacity: 1;}
+            to {top: 60px; opacity: 0;}
+        }
+
+        /* Responsive Mobile styles */
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 15px; text-align: center; }
+            .hero h1 { font-size: 2.3rem; }
+            .hero { padding-top: 180px; }
+            nav { flex-wrap: wrap; justify-content: center; gap: 10px; }
+            nav a { margin: 0 8px; }
+            .theme-toggle { margin-left: 0; margin-top: 5px; }
+            .section-padding { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo-text">SwitchUp ✨</a>
+            <nav>
+                <a href="#shop">Shop</a>
+                <a href="#about">About</a>
+                <a href="#faq">FAQ</a>
+                <button class="theme-toggle" onclick="toggleTheme()">Dark Mode</button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Switch Your Look Instantly.</h1>
+        <p>SwitchUp is a bold new hair-tech brand built for people on the move. Switch Up Without the Sit-Down. 🎀</p>
+        <button class="cta-btn" onclick="scrollToShop()">Shop Collection 💗</button>
+    </section>
+
+    <!-- SHOP SECTION -->
+    <section id="shop" class="section-padding">
+        <h2>Best Sellers 🎀</h2>
+        <p class="section-desc">Explore our top premium items designed to give your hair a fast, salon-grade glow wherever you are.</p>
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <div>
+                    <div class="product-badge">🧴</div>
+                    <h3>Glowing Hair Anti-Frizz Spray</h3>
+                    <p class="product-price">$32 • 250ml</p>
+                </div>
+                <button class="cta-btn" onclick="addToCart('Glowing Hair Anti-Frizz Spray')">Add to Cart 🛒</button>
+            </div>
+
+            <div class="product-card">
+                <div>
+                    <div class="product-badge">🧹</div>
+                    <h3>Silky Smooth Detangling Brush</h3>
+                    <p class="product-price">$12</p>
+                </div>
+                <button class="cta-btn" onclick="addToCart('Silky Smooth Detangling Brush')">Add to Cart 🛒</button>
+            </div>
+
+            <div class="product-card">
+                <div>
+                    <div class="product-badge">💇‍♀️</div>
+                    <h3>QuickSwitch Wig</h3>
+                    <p class="product-price">$99</p>
+                </div>
+                <button class="cta-btn" onclick="addToCart('QuickSwitch Wig')">Add to Cart 🛒</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section-padding">
+        <h2>About SwitchUp ✨</h2>
+        <p class="section-desc">Revolutionizing modern hair care for people who values their time and aesthetic.</p>
+        <div class="about-box">
+            <p>Welcome to <strong>SwitchUp</strong>! We are a forward-thinking beauty-tech brand built specifically for busy people on the move. We believe that achieving a flawless look shouldn’t require spending hours sitting down at an expensive hair salon.</p>
+            <p>Our premium, smart hair tools and formulas are engineered to fit effortlessly into your active lifestyle. Whether you are rushing between corporate meetings, heading to the gym, or catching a flight, SwitchUp ensures your hair stays smooth, glowing, and completely untangled in just under 60 seconds. High-efficiency beauty tech is finally here! 💗</p>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="section-padding">
+        <h2>Frequently Asked Questions 🎀</h2>
+        <p class="section-desc">Got questions? We've got answers. Reach out to us if you need more details!</p>
+        <div class="faq-grid">
+            
+            <div class="faq-item">
+                <h3>❔ What makes SwitchUp products different?</h3>
+                <p>We blend tech-driven convenience with premium ingredients. All our items are optimized for extreme speed and travel, letting you adjust or refresh your look perfectly without regular salon tools.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>❔ How long does shipping take?</h3>
+                <p>Standard secure shipping takes 3-5 business days. You will receive an automated tracking link inside your email invoice immediately after checking out.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>❔ What is your return policy?</h3>
+                <p>We offer an absolute 30-day risk-free money-back guarantee. If you are not completely in love with your results, contact our support line for a hassle-free return prepaid label.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 SwitchUp ✨ | Built for People on the Move. All rights reserved.</p>
+    </footer>
+
+    <!-- Notification Pop-up -->
+    <div id="toast">Added to Cart! 🛒</div>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const toggleBtn = document.querySelector('.theme-toggle');
+            if (currentTheme === 'dark') {
+                body.removeAttribute('data-theme');
+                toggleBtn.innerText = 'Dark Mode';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                toggleBtn.innerText = 'Light Mode';
+            }
+        }
+
+        function scrollToShop() {
+            document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function addToCart(productName) {
+            const toast = document.getElementById("toast");
+            toast.innerText = `✨ ${productName} added to cart! 🛒`;
+            toast.className = "show";
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+    </script>
+</body>
+</html>
